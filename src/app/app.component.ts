@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+<<<<<<< HEAD
 import { COLUMN_DEFINITIONS } from './utils/consts';
 import { TableComponent } from './pages/table/table.component';
 import { IUser } from './models/general.models';
@@ -215,4 +216,16 @@ export class AppComponent {
       date: '2026-05-20',
     },
   ];
+=======
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
+})
+export class AppComponent {
+  title = 'fitness-data-table';
+>>>>>>> 9c8cd6c4c25d343d827729a4d9f298b6922bcc37
 }

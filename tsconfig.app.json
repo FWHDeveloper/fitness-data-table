@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
@@ -5,8 +6,28 @@
   },
   "files": [
     "src/main.ts"
+=======
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": [
+      "node"
+    ]
+  },
+  "files": [
+    "src/main.ts",
+    "src/main.server.ts",
+    "src/server.ts"
+>>>>>>> 9c8cd6c4c25d343d827729a4d9f298b6922bcc37
   ],
   "include": [
     "src/**/*.d.ts"
   ]
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 9c8cd6c4c25d343d827729a4d9f298b6922bcc37

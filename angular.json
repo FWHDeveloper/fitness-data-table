@@ -34,7 +34,16 @@
             "styles": [
               "src/styles.scss"
             ],
+<<<<<<< HEAD
             "scripts": []
+=======
+            "scripts": [],
+            "server": "src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "src/server.ts"
+            }
+>>>>>>> 9c8cd6c4c25d343d827729a4d9f298b6922bcc37
           },
           "configurations": {
             "production": {
@@ -98,8 +107,11 @@
         }
       }
     }
+<<<<<<< HEAD
   },
   "cli": {
     "analytics": "ee2ee588-615d-4b4f-8c9e-8bb457cc0dd9"
+=======
+>>>>>>> 9c8cd6c4c25d343d827729a4d9f298b6922bcc37
   }
 }
