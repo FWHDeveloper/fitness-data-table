@@ -1,5 +1,5 @@
 import { Component, computed, effect, input, signal } from '@angular/core';
-import { IColumnDef, IUser } from '../../models/general.models';
+import { IColumnDef } from '../../models/general.models';
 
 @Component({
   selector: 'app-table',
@@ -27,8 +27,13 @@ export class TableComponent<T> {
   }
 
   filtered = computed(() => { const term = this.searchTerm().toLowerCase().trim(); if (!term) return this.sortedData();
-     return this.sortedData().filter(row => this.columns().some(col => String(row[col.field]).toLowerCase().includes(term) ) ); });
-
+    return this.sortedData().filter(row => 
+      this.columns().some(col => {
+        const value = row[col.field];
+        if (value == null) return false;
+        return String(value).toLowerCase().includes(term);
+      })
+    ); });
 
   paginatedData = computed(() => { const start = (this.currentPage() - 1) * this.itemsPerPage();
      return this.filtered().slice(start, start + this.itemsPerPage()); });
