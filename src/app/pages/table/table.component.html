@@ -1,0 +1,111 @@
+<div class="table-wrapper">
+  <!-- Search Bar -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search all columns..."
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+      class="search-input"
+    />
+    @if (searchTerm()) {
+      <button (click)="clearSearch()" class="clear-search-btn">✕</button>
+    }
+  </div>
+
+  <!-- Search Results Info -->
+  @if (searchTerm()) {
+    <p class="search-results-info">{{ filtered().length }} results found</p>
+  }
+
+  <!-- Table -->
+  <table class="table">
+    <thead>
+      <tr>
+        @for (col of columns(); track col) {
+          <th
+            scope="col"
+            [class.sort]="col.sortDirection !== undefined"
+            (click)="sort(col)"
+          >
+            {{ col.headerText }}
+            @if (col.sortDirection === "asc") {
+              ↑
+            }
+            @if (col.sortDirection === "desc") {
+              ↓
+            }
+            @if (col.sortDirection === "") {
+              ↓↑
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (paginatedData().length > 0) {
+        @for (data of paginatedData(); track data) {
+          <tr>
+            @for (col of columns(); track col) {
+              @if (col.field) {
+                <td>{{ data[col.field] }}</td>
+              }
+            }
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td [attr.colspan]="columns().length" class="empty-cell">
+            @if (searchTerm()) {
+              No results found for "{{ searchTerm() }}"
+            } @else {
+              No data available
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Pagination Controls -->
+  <div class="pagination">
+    <div class="pagination-info">
+      <label for="items-per-page">Items per page:</label>
+      <select
+        id="items-per-page"
+        [value]="itemsPerPage()"
+        (change)="onItemsPerPageChange($event)"
+        class="items-select"
+      >
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+
+    <div class="pagination-controls">
+      <button
+        [disabled]="currentPage() === 1"
+        (click)="previousPage()"
+        class="pagination-btn"
+      >
+        ← Prev
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage() }} of {{ totalPages || 1 }} ({{
+          filtered().length
+        }}
+        total)
+      </span>
+
+      <button
+        [disabled]="currentPage() === totalPages || totalPages === 0"
+        (click)="nextPage()"
+        class="pagination-btn"
+      >
+        Next →
+      </button>
+    </div>
+  </div>
+</div>
