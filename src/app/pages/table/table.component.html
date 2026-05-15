@@ -22,6 +22,7 @@
   <table class="table">
     <thead>
       <tr>
+        <th>#</th>
         @for (col of columns(); track col) {
           <th
             scope="col"
@@ -44,11 +45,17 @@
     </thead>
     <tbody>
       @if (paginatedData().length > 0) {
-        @for (data of paginatedData(); track data) {
+        @for (data of paginatedData(); let i = $index; track data) {
           <tr>
+            <td>{{ (currentPage() - 1) * itemsPerPage() + i + 1 }}</td>
             @for (col of columns(); track col) {
               @if (col.field) {
-                <td>{{ data[col.field] }}</td>
+                <td>
+                  <span *ngIf="col.render; else defaultCell" [innerHTML]="col.render(data)"></span>
+                  <ng-template #defaultCell>
+                    <span>{{ getFieldValue(data, col.field) }}</span>
+                  </ng-template>
+                </td>
               }
             }
           </tr>
